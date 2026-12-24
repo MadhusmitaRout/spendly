@@ -20,7 +20,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-            <a href="#features" class="btn-accent">See how it works</a>
+            <button type="button" class="btn-accent" id="demo-open">See how it works</button>
         </div>
     </div>
 
@@ -119,4 +119,62 @@
     </div>
 </section>
 
+
+<!-- Demo video modal -->
+<div class="modal-overlay" id="demo-modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="How Spendly works">
+        <button type="button" class="modal-close" id="demo-close" aria-label="Close video">&times;</button>
+        <div class="modal-video">
+            <iframe id="demo-frame"
+                    data-src="https://www.youtube.com/embed/aqz-KE-bpKQ?rel=0"
+                    src=""
+                    title="How Spendly works"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    var overlay = document.getElementById('demo-modal');
+    var frame   = document.getElementById('demo-frame');
+    var openBtn = document.getElementById('demo-open');
+    var closeBtn = document.getElementById('demo-close');
+
+    if (!overlay || !frame || !openBtn) return;
+
+    function openModal() {
+        // Load the video only on open.
+        frame.src = frame.getAttribute('data-src');
+        overlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+    }
+
+    function closeModal() {
+        overlay.hidden = true;
+        document.body.style.overflow = '';
+        // Clearing src tears down the player, which stops playback and audio.
+        frame.src = '';
+        openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    // Click on the backdrop (but not inside the dialog) closes.
+    overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !overlay.hidden) closeModal();
+    });
+})();
+</script>
 {% endblock %}

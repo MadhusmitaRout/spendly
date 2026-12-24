@@ -384,9 +384,12 @@ a { color: inherit; text-decoration: none; }
     color: var(--paper);
     padding: 0.65rem 1.5rem;
     border-radius: var(--radius-sm);
+    font-family: var(--font-body);
     font-size: 0.9rem;
     font-weight: 500;
+    line-height: 1.6;
     border: none;
+    cursor: pointer;
     transition: background 0.2s;
     text-decoration: none;
 }
@@ -574,6 +577,76 @@ a { color: inherit; text-decoration: none; }
 }
 
 .auth-switch a:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------ */
+/* Video modal                                                         */
+/* ------------------------------------------------------------------ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(15, 15, 15, 0.72);
+    animation: modal-fade 0.18s ease;
+}
+
+/* display:flex would otherwise defeat the hidden attribute */
+.modal-overlay[hidden] { display: none; }
+
+@keyframes modal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 880px;
+}
+
+.modal-close {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--paper);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    opacity: 0.75;
+}
+
+.modal-close:hover { opacity: 1; }
+
+.modal-video {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;          /* 16:9 */
+    background: #000;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+}
+
+.modal-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
 
 /* ------------------------------------------------------------------ */
 /* Legal pages                                                         */
